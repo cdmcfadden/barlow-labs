@@ -44,6 +44,12 @@ export default async function MembersPage() {
         </Link>{" "}
         — customer surveys with public links, ranked results and every response.
       </p>
+      <p className="mt-2 max-w-2xl text-muted-foreground">
+        <Link href="/members/waitlist" className="underline underline-offset-4 hover:text-foreground">
+          Waitlist
+        </Link>{" "}
+        — people who asked to join from the home page and still need a first weekly session.
+      </p>
       <DocumentsArea />
       <BootstrapperTable />
       {session && <LanternflySection me={{ sub: session.sub, name: session.name }} />}

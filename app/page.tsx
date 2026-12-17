@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LockIcon from "./LockIcon";
+import { CommunityWaitlistForm } from "./CommunityWaitlistForm";
 
 const principles = [
   {
@@ -47,6 +48,12 @@ export default function Home() {
           >
             Read our story →
           </Link>
+          <a
+            href="#join"
+            className="inline-flex items-center rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+          >
+            Join the waitlist
+          </a>
           <Link
             href="/members"
             className="inline-flex items-center gap-2 rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted transition-colors"
@@ -69,6 +76,23 @@ export default function Home() {
               <p className="text-card-foreground/90 leading-relaxed text-[15px]">{p.body}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section id="join" className="scroll-mt-24 py-16 sm:py-20 border-t border-border/60">
+        <div className="grid gap-10 md:grid-cols-5 items-start">
+          <div className="md:col-span-2">
+            <p className="text-sm uppercase tracking-[0.2em] text-accent mb-3">By invitation only</p>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Join the waitlist</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">
+              Barlow Labs is an invitation-only community. Before anyone is added to our Slack, we ask
+              them to take part in one of our weekly sessions, in person or virtual. Add your name and
+              we&rsquo;ll reach out about an upcoming one.
+            </p>
+          </div>
+          <div className="md:col-span-3">
+            <CommunityWaitlistForm />
+          </div>
         </div>
       </section>
 
