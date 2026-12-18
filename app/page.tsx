@@ -86,8 +86,9 @@ export default function Home() {
             <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Join the waitlist</h2>
             <p className="mt-4 text-muted-foreground leading-relaxed">
               Barlow Labs is an invitation-only community. Before anyone is added to our Slack, we ask
-              them to take part in one of our weekly sessions, in person or virtual. Add your name and
-              we&rsquo;ll reach out about an upcoming one.
+              them to take part in one of our sessions. You have two options: we meet in person once a
+              month and virtually every week. Add your name and we&rsquo;ll reach out about an upcoming
+              one.
             </p>
           </div>
           <div className="md:col-span-3">

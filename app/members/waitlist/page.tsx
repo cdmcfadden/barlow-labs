@@ -45,7 +45,7 @@ export default async function WaitlistPage() {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">Waitlist</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
         People who asked to join from the home page. Anyone on the session attendee list below is let in
-        automatically; everyone else waits until they&rsquo;ve taken part in a weekly session.
+        automatically; everyone else waits until they&rsquo;ve taken part in a session (monthly in person or weekly virtual).
         {waiting > 0 && ` ${waiting} waiting.`}
       </p>
       {!inviteLinkSet && (

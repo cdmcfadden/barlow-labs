@@ -83,7 +83,8 @@ export async function sendWelcome(email: string): Promise<boolean> {
     "keep coming back to is simple: a person must not serve their tech.";
   const next =
     "What happens next: joining is by invitation, and everyone starts by taking part in one of our " +
-    "weekly sessions, in person or virtual. We'll get back to you soon with details for an upcoming " +
+    "sessions. We meet in person once a month and virtually every week, so you can pick whichever " +
+    "suits you. We'll get back to you soon with details for an upcoming " +
     "one. In the meantime, just reply to this email if you have questions.";
   const { error } = await client.emails.send({
     from: fromAddress(),
@@ -142,7 +143,7 @@ export async function sendTeamNotice(row: WaitlistRow, autoApproved: boolean): P
     ? slackInvite()
       ? "They have already taken part in a session, so they were approved automatically and emailed the Slack invite link."
       : "They have already taken part in a session, so they were approved automatically. No SLACK_INVITE_URL is set, so please send their Slack invitation by hand."
-    : "They are not on the session attendee list yet. Invite them to a weekly session, then mark them as attended on the waitlist page to let them in.";
+    : "They are not on the session attendee list yet. Invite them to a session (monthly in person or weekly virtual), then mark them as attended on the waitlist page to let them in.";
   const { error } = await client.emails.send({
     from: fromAddress(),
     to: teamInbox(),

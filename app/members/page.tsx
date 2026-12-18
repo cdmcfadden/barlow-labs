@@ -48,7 +48,7 @@ export default async function MembersPage() {
         <Link href="/members/waitlist" className="underline underline-offset-4 hover:text-foreground">
           Waitlist
         </Link>{" "}
-        — people who asked to join from the home page and still need a first weekly session.
+        — people who asked to join from the home page and still need a first session.
       </p>
       <DocumentsArea />
       <BootstrapperTable />

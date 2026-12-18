@@ -1,6 +1,6 @@
 export const SESSION_PREFS = [
-  { value: "in_person", label: "In person" },
-  { value: "virtual", label: "Virtual" },
+  { value: "in_person", label: "In person (monthly)" },
+  { value: "virtual", label: "Virtual (weekly)" },
   { value: "either", label: "Either works" },
 ] as const;
 
