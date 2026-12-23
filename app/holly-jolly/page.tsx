@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 async function loadSignups(): Promise<Signup[]> {
   try {
     return (await getSql()`
-      SELECT id, kind, name, category, item, adults, kids FROM party_signups
+      SELECT id, kind, name, category, item, adults, kids, players FROM party_signups
       WHERE event = ${EVENT} ORDER BY created_at`) as Signup[];
   } catch (err) {
     console.error("party signups failed to load", err);

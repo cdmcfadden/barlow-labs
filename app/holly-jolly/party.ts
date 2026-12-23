@@ -13,6 +13,7 @@ export type Signup = {
   item: string;
   adults: number;
   kids: number;
+  players: number;
 };
 
 export const ADDRESS = "3600 136th Pl SE, Bellevue, WA 98006";

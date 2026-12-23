@@ -33,7 +33,7 @@ export async function signUp(_prev: SignupState, formData: FormData): Promise<Si
   const name = text("name", 60);
   if (!name) return { status: "error", message: "Add your name (F3 name is fine)." };
 
-  type Row = { kind: string; category: string; item: string; adults: number; kids: number };
+  type Row = { kind: string; category: string; item: string; adults: number; kids: number; players?: number };
   const rows: Row[] = [];
 
   // Someone coming back to add a dish or a game has already been counted.
@@ -41,7 +41,7 @@ export async function signUp(_prev: SignupState, formData: FormData): Promise<Si
     const adults = count("adults", 1, 10);
     const kids = count("kids", 0, 12);
     if (adults === null || kids === null) {
-      return { status: "error", message: "Enter how many adults (counting you) and kids are coming." };
+      return { status: "error", message: "Enter the total adults and total kids coming." };
     }
     rows.push({ kind: "rsvp", category: "", item: "", adults, kids });
   }
@@ -55,7 +55,9 @@ export async function signUp(_prev: SignupState, formData: FormData): Promise<Si
     rows.push({ kind: "food", category, item: dish, adults: 0, kids: 0 });
   }
   if (formData.get("gift") === "on") {
-    rows.push({ kind: "gift", category: "", item: text("hint", 120), adults: 0, kids: 0 });
+    const players = count("players", 1, 15);
+    if (players === null) return { status: "error", message: "Pick how many of you are playing the white elephant." };
+    rows.push({ kind: "gift", category: "", item: text("hint", 120), adults: 0, kids: 0, players });
   }
   const game = text("game", 120);
   if (game) rows.push({ kind: "game", category: "", item: game, adults: 0, kids: 0 });
@@ -71,8 +73,8 @@ export async function signUp(_prev: SignupState, formData: FormData): Promise<Si
     const ids: number[] = [];
     for (const row of rows) {
       const inserted = (await sql`
-        INSERT INTO party_signups (event, kind, name, category, item, adults, kids, token)
-        VALUES (${EVENT}, ${row.kind}, ${name}, ${row.category}, ${row.item}, ${row.adults}, ${row.kids}, ${token})
+        INSERT INTO party_signups (event, kind, name, category, item, adults, kids, players, token)
+        VALUES (${EVENT}, ${row.kind}, ${name}, ${row.category}, ${row.item}, ${row.adults}, ${row.kids}, ${row.players ?? 0}, ${token})
         RETURNING id`) as { id: number }[];
       ids.push(inserted[0].id);
     }
