@@ -15,6 +15,8 @@ export type Bootstrapper = {
   category: string;
   product: string;
   website: string;
+  linkedin: string;
+  x_handle: string;
   stage: string;
   hrs_wk: string;
   ask: string;

@@ -3,18 +3,45 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Bootstrapper } from "@/lib/db";
 
+const isUrl = (value: string) => /^https?:\/\//i.test(value);
+
+/** Accepts a profile link, "in/handle" or a bare handle. */
+function linkedinUrl(value: string): string {
+  const v = value.trim();
+  if (isUrl(v)) return v;
+  if (/linkedin\.com/i.test(v)) return `https://${v.replace(/^\/+/, "")}`;
+  return `https://www.linkedin.com/in/${encodeURIComponent(v.replace(/^@/, "").replace(/^\/?in\//i, "").replace(/\/+$/, ""))}`;
+}
+
+/** Accepts a profile link, "@handle" or a bare handle. */
+function xUrl(value: string): string {
+  const v = value.trim();
+  if (isUrl(v)) return v;
+  if (/^(www\.)?(x|twitter)\.com\//i.test(v)) return `https://${v}`;
+  return `https://x.com/${encodeURIComponent(v.replace(/^@/, ""))}`;
+}
+
+function hrefFor(link: true | ((value: string) => string), value: string): string {
+  if (typeof link === "function") return link(value);
+  return value.startsWith("http") ? value : `https://${value}`;
+}
+
 const COLUMNS: {
   key: keyof Omit<Bootstrapper, "id">;
   label: string;
   width?: string;
   options?: string[];
   readonly?: boolean;
-  link?: boolean;
+  /** Shows an open-link icon. A function turns a bare handle into a profile URL. */
+  link?: boolean | ((value: string) => string);
+  placeholder?: string;
 }[] = [
   { key: "karma", label: "Karma", width: "w-20", readonly: true },
   { key: "bootstrapper", label: "Name", width: "w-44" },
   { key: "product", label: "Product", width: "w-40" },
   { key: "website", label: "Website", width: "w-44", link: true },
+  { key: "linkedin", label: "LinkedIn", width: "w-36", link: linkedinUrl, placeholder: "handle or link" },
+  { key: "x_handle", label: "X", width: "w-32", link: xUrl, placeholder: "@handle" },
   {
     key: "stage",
     label: "Stage",
@@ -127,7 +154,7 @@ export default function BootstrapperTable() {
         </span>
       </div>
       <div className="mt-4 overflow-x-auto rounded-lg border border-border">
-        <table className="w-full min-w-[900px] text-sm">
+        <table className="w-full min-w-[1180px] text-sm">
           <thead>
             <tr className="border-b border-border bg-muted/50 text-left">
               {COLUMNS.map((c) => (
@@ -175,10 +202,11 @@ export default function BootstrapperTable() {
                     })() : (
                       <span className="flex items-center gap-1">
                         <input
-                          className={`w-full rounded bg-transparent px-2 py-1.5 outline-none focus:bg-background focus:ring-1 focus:ring-foreground/30 ${
+                          className={`w-full rounded bg-transparent px-2 py-1.5 outline-none focus:bg-background focus:ring-1 focus:ring-foreground/30 placeholder:text-muted-foreground/40 ${
                             c.link && row[c.key] ? "text-accent underline underline-offset-2" : ""
                           }`}
                           defaultValue={String(row[c.key])}
+                          placeholder={c.placeholder}
                           onBlur={(e) => {
                             const value = e.target.value;
                             if (value !== String(row[c.key])) {
@@ -194,11 +222,7 @@ export default function BootstrapperTable() {
                         />
                         {c.link && row[c.key] && (
                           <a
-                            href={
-                              String(row[c.key]).startsWith("http")
-                                ? String(row[c.key])
-                                : `https://${row[c.key]}`
-                            }
+                            href={hrefFor(c.link, String(row[c.key]))}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="shrink-0 pr-1 text-muted-foreground hover:text-accent transition-colors"
